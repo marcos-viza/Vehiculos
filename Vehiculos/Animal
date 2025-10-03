@@ -1,0 +1,73 @@
+from os import system  
+
+class Animal:
+    def _init_(self):
+        pass
+
+    def sonido(self):
+        return ""
+
+    def descripcion(self):
+        return ""
+
+
+class Perro(Animal):
+    def sonido(self):
+        return "Guau, guau"
+
+    def descripcion(self):
+        return "Soy un perro, un animal doméstico"
+
+
+class Gato(Animal):
+    def sonido(self):
+        return "Miau, miau"
+
+    def descripcion(self):
+        return "Soy un gato, independiente y ágil"
+
+
+class Perico(Animal):
+    def sonido(self):
+        return "¡Poli quiere una galleta!"
+
+    def descripcion(self):
+        return "Soy un perico, un ave que puede volar"
+
+
+def mostrar_animal(opcion):
+    if opcion == 1:
+        animal = Perro()
+    elif opcion == 2:
+        animal = Gato()
+    elif opcion == 3:
+        animal = Perico()
+    else:
+        return None
+
+    print(f"\nDescripción: {animal.descripcion()}")
+    print(f"Sonido: {animal.sonido()}")
+
+
+def main():
+    while True:
+        try:
+            opcion = int(input("\n== Seleccione un animal ==\n1) Perro\n2) Gato\n3) Perico\n4) Salir\nIngrese una opción: "))
+        except ValueError:
+            print("Opción no válida, ingrese un número entero.")
+            continue
+
+        if opcion == 4:
+            print("Saliendo del programa...")
+            break
+
+        mostrar_animal(opcion)
+
+        repetir = input("\n¿Desea escoger otro animal? (s/n): ").lower()
+        if repetir != "s":
+            break
+        system("cls")  
+
+
+if _name_ == "_main_":
+    main()
